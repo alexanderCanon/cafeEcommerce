@@ -1,0 +1,75 @@
+package com.edial.CafeDeAltura.entities;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "pedido_detalle")
+public class PedidoDetalle {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer idPedidoDetalle;
+
+	@ManyToOne
+	@JoinColumn(name = "num_orden", nullable = false)
+	private Pedido pedido;
+
+	@ManyToOne
+	@JoinColumn(name = "id_producto", nullable = false)
+	private Producto producto;
+
+	@Column(nullable = false)
+	private Integer cantidad;
+
+	@Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
+	private java.math.BigDecimal precioUnitario;
+
+	public PedidoDetalle(Integer idPedidoDetalle, Pedido pedido, Producto producto, Integer cantidad, BigDecimal precioUnitario) {
+		this.idPedidoDetalle = idPedidoDetalle;
+		this.pedido = pedido;
+		this.producto = producto;
+		this.cantidad = cantidad;
+		this.precioUnitario = precioUnitario;
+	}
+
+	public Integer getIdPedidoDetalle() {
+		return idPedidoDetalle;
+	}
+
+	public void setIdPedidoDetalle(Integer idPedidoDetalle) {
+		this.idPedidoDetalle = idPedidoDetalle;
+	}
+
+	public Pedido getPedido() {
+		return pedido;
+	}
+
+	public void setPedido(Pedido pedido) {
+		this.pedido = pedido;
+	}
+
+	public Producto getProducto() {
+		return producto;
+	}
+
+	public void setProducto(Producto producto) {
+		this.producto = producto;
+	}
+
+	public Integer getCantidad() {
+		return cantidad;
+	}
+
+	public void setCantidad(Integer cantidad) {
+		this.cantidad = cantidad;
+	}
+
+	public BigDecimal getPrecioUnitario() {
+		return precioUnitario;
+	}
+
+	public void setPrecioUnitario(BigDecimal precioUnitario) {
+		this.precioUnitario = precioUnitario;
+	}
+}
